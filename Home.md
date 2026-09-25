@@ -26,9 +26,10 @@ These go in `docs/conventions-silver.md` and are not repeated in the per-table i
 
 | Rule | Detail |
 |---|---|
-| Model name | `slv_sales__<table>.sql` → `SLV_SALES__<TABLE>` (mirrors the bronze pattern) |
+| Model name | `slv_adventure_works_sales__<table>.sql` → `SLV_ADVENTURE_WORKS_SALES__<TABLE>` (mirrors the bronze pattern) |
+| Model definition | `slv_adventure_works_sales__<table>.yml` → `SLV_ADVENTURE_WORKS_SALES__<TABLE>` (mirrors the bronze pattern) |
 | Location | `models/silver/sales/` |
-| Source ref | `{{ source('brz_adventure_works_sales', '<table>') }}` — **never** `ADVENTURE_WORKS` directly |
+| Source ref | `{{ ref('adw_core', '<model_name>') }};` — **never** `ADVENTURE_WORKS` directly |
 | Materialization | `table` (already inherited from `dbt_project.yml`) |
 | **Dates** | All arrive as `TEXT` in `YYYY-MM-DD` format → cast to `DATE` (or `TIMESTAMP_NTZ`). Verified: `try_to_date` fails on 0 rows |
 | **Money** | `FLOAT` → `NUMBER(19,4)` |
